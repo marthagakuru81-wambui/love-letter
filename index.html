@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>FOR YOU LOVE</title>
+    <style>
+      body{
+        margin: 0;
+        background: black;
+        color: white;
+        font-family: 'Segoe UI',sans-serif;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      canvas{
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      
+      .container{
+        position: relative;
+        z-index: 2;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      #message{
+        font-size: 22px;
+        max-width: 500px;
+        margin: auto;
+      }
+      img{
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        margin-top: 15px;
+        border: 3px solid white;
+      }
+      .ring{
+        font-size: 40px;
+        display: none;
+        animation: glow 1s infinite alternate;
+      }
+      @keyframes glow{
+        from {text-shadow: 0 0 10px gold;}
+        to{text-shadow: 0 0 30px gold;}
+      }
+      button{
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .yes{background: #ff2e63; color: white;}
+      .no{background: gray; position: absolute;}
+
+      
+ </style>
+  </head>
+  <body>
+    <canvas id="stars"></canvas>
+    <audio id="music" loop autoplay>
+      <source src="Carol_Katrue_-_Ihua_(Official_Video)(128k).mp3"type="audio/mpeg">
+    </audio>
+    <div class="container"></div>
+     <h1>Hey My Love&#x10084;&#65039</h1>
+     <div id="message"></div>
+     <img src="IMG-20260318-WA0006.jpg" id="photo">
+      <div class="ring">&#x1F48D</div>
+
+      <div id="buttons">
+        <h2>Will You Be Mine Forever?&#x2764;&#xFE0F</h2>
+        <button class="yes" onclick="yes">YES&#x10084;&#65039</button> 
+        <button class="no" id="noBtn">NO&#128514</button>
+      </div>
+
+      <div id="final">You just made me the happiest person a live &#x2764;&#xFE0F;&#x10084;&#65039</div>
+      <script>
+        const canvas =document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.InnerWidth;
+        canvas.height = window.innerHeight;
+
+        let stars = [];
+
+        for(let i=0; i<150; i++){
+          stars.push({
+            x: Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            size:Math.random()*2
+          });
+        }
+
+        function drawStars(){
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+          ctx.fillStyle="white";
+          stars.forEach(s=>{
+              ctx.beginPath();
+              ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+              ctx.fill();
+          )};
+        }
+
+        setInterval(drawStars,50);
+
+        const text=[
+          "From the momment Imet you...",
+          "My world become brigter &#10084;&#65039",
+          "You are my peace, my happiness, my everything.",
+          "",
+          "Iwant to spend my life with you..."
+        ];
+        let index = 0,charlndex = 0;
+
+        function typeLine(){
+          if(index<text.length){
+            let line = text[index];
+            let display ="";
+            function typeChar(){
+              if(charlndex<line.length){
+                display+=line[charlndex];
+                document.getElementById("message").innerHTML =
+                 document.getElementById("message").innerHTML.replace(/<br>$/,"")+
+                  display;
+                  charlndex++;
+                  setTimeout(typeChar,40);
+              }else{
+                document.getElementById("message").innerHTML +="br";
+                index++;
+                charlndex=0;
+                setTimeout(typeLine,600);
+              }
+             }
+             typeChar();
+            }else{
+              document.getElementById("photo").style.display ="block";
+              document.querySelector(".ring").style.display ="block";
+              document.getElementById("buttons").style.display ="block";
+              document.getElementById("music").play();
+            }
+        }
+        setTimeout(typeLine,1000);
+        const noBtn = document.getElementById("noBtn");
+        noBtn.addEventListener("mouseover",()=>{
+           noBtn.style.left = Math.random()*80+"%",
+           noBtn.style.top = Math.random()*80+"%";
+        });
+        function yes(){
+          document.getElementById("buttons").style.display="none",
+          document.getElementById("final").style.display="block";
+           
+          for(let i=0; i<50,i++){
+            let heart=document.createElement("div");
+            heart.innerHTML="&#10084;&#65039";
+            heart.style.position ="absolute";
+            heart.style.left = Math.random()*100 "vw";
+            heart.style.top = Math.random()*100 + "vh";
+            document.body.appendChild(heart);
+
+            setTimeout(()=>heart.remove(),2000);
+          }
+        }
+      </script>
+
+  </body>
+</html>
